@@ -1,0 +1,5 @@
+This project contains a java class named EqualUtils, used by the TestSuites to determine if two spatial elements are the same. While comparing integer values and Strings can easily be done through the default java Equals, float and double values can suffer a loss of the last digit in precision in the encoding process. Using the default java Equals method would mean failing a comparison based on a nanometer per second speed difference between two velocities while such a small difference would not impact a simulation's validity. 
+
+To fix this situation, the implemented equals method for the developed Grim-Rpr classes (BaseEntities, WeaponFires and MunitionDetonation) only check equality on the attributes and parameters that are integers and Strings rather than on spatial elements.
+
+Checking spatial elements is reserved to other classes; BaseEntityEqualUtils, WeaponFireEqualUtils and MunitionDetonationEqualUtils. These classes are given threshold values for the different parameters. Any difference under this threshold is considered to be negligible. These thresholds are given as config values in the TC.param file.
