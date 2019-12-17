@@ -1,0 +1,5 @@
+Munition Detonation Interactions are composed of 14 different parameters, included a variable length array of ArticulatedParametersStruct objects. These objects also contain a ParameterValue which can either be an ArticulatedPartStruct or an AttachedPartStruct. On the java side, this feature has been handled by using an abstract class with two possible implementations. 
+
+Transferring these implementations towards the DetonationPDU is done by setting discriminant variables and encoding EntityTypes through doubles, all handled by the DisConverter class and its sub-modules. 
+
+Since this class contains an array of variable length, it becomes hard to predict the structure of the .csv containing Munition Detonation objects. To solve this, a column for MunitionDetonation objects serves as a reference to another .csv file, responsible for holding the ArticulatedParameterStruct array. This way a testcase .csv can hold multiple Munition Detonation Objects with a clearer pattern, making it easier for an operator to re-create the structures.
